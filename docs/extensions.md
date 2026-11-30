@@ -12,14 +12,14 @@
 - [Proprietary Debugging Tools](#proprietary-debugging-tools)
 - [Proprietary Extensions](#proprietary-extensions)
 - [Using the "VSIX Manager" Extension](#vsix-manager)
-- [Extensions compatibility](https://github.com/VSCodium/vscodium/blob/master/docs/extensions-compatibility.md)
+- [Extensions compatibility](./extensions-compatibility.md)
 
 ## <a id="marketplace"></a>Marketplace
 
-Being a vscode based editor, VSCodium gets additional features by installing Visual Studio Code extensions.
+Being a VS Code based editor, CodeEditor gets additional features by installing Visual Studio Code extensions.
 Unfortunately, as Microsoft [prohibits usages of the Microsoft marketplace by any other products](https://github.com/microsoft/vscode/issues/31168) or redistribution of `.vsix` files from it, in order to use Visual Studio Code extensions in non-Microsoft products those need to be installed differently.
 
-By default, the `product.json` file is set up to use [open-vsx.org](https://open-vsx.org/) as extension gallery, which has an [adapter](https://github.com/eclipse/openvsx/wiki/Using-Open-VSX-in-VS-Code) to the Marketplace API used by Visual Studio Code. Since that is a rather new project, you will likely miss some extensions you know from the Visual Studio Marketplace. You have the following options to obtain such missing extensions:
+By default, the `product.json` file is set up to use [open-vsx.org](https://open-vsx.org/) as the extension gallery, which has an [adapter](https://github.com/eclipse/openvsx/wiki/Using-Open-VSX-in-VS-Code) to the Marketplace API used by Visual Studio Code. Since that is a rather new project, you will likely miss some extensions you know from the Visual Studio Marketplace. You have the following options to obtain such missing extensions:
 
 * Ask the extension maintainers to publish to [open-vsx.org](https://open-vsx.org/) in addition to the Visual Studio Marketplace. The publishing process is documented in the [Open VSX Wiki](https://github.com/eclipse/openvsx/wiki/Publishing-Extensions).
 * Create a pull request to [this repository](https://github.com/open-vsx/publish-extensions) to have the [@open-vsx](https://github.com/open-vsx) service account publish the extensions for you.
@@ -27,7 +27,7 @@ By default, the `product.json` file is set up to use [open-vsx.org](https://open
 
 ## <a id="howto-openvsx-marketplace"></a>How to use the Open VSX Registry
 
-As noted above, the [Open VSX Registry](https://open-vsx.org/) is the pre-set extension gallery in VSCodium. Using the extension view in VSCodium will therefore by default use it.
+As noted above, the [Open VSX Registry](https://open-vsx.org/) is the pre-set extension gallery in CodeEditor. The Extensions view therefore uses it by default.
 See [this article](https://web.archive.org/web/20200423131829/https://www.gitpod.io/blog/open-vsx/) for more information on the motivation behind Open VSX.
 
 ## <a id="howto-switch-marketplace"></a>How to use a different extension gallery
@@ -37,15 +37,15 @@ You can switch from the pre-set Open VSX Registry by configuring the endpoints u
 You can either use the following environment variables:
 - `VSCODE_GALLERY_SERVICE_URL` ***(required)***
 - `VSCODE_GALLERY_ITEM_URL` ***(required)***
-- `VSCODE_GALLERY_CACHE_URL`
 - `VSCODE_GALLERY_CONTROL_URL`
-- `VSCODE_GALLERY_EXTENSION_URL_TEMPLATE` ***(required)***
+- `VSCODE_GALLERY_LATEST_URL_TEMPLATE`
+- `VSCODE_GALLERY_EXTENSION_URL_TEMPLATE`
 - `VSCODE_GALLERY_RESOURCE_URL_TEMPLATE`
 
-Or by creating a custom `product.json` at the following location (replace `VSCodium` by `VSCodium - Insiders` if you use that):
-- Windows: `%APPDATA%\VSCodium` or `%USERPROFILE%\AppData\Roaming\VSCodium`
-- macOS: `~/Library/Application Support/VSCodium`
-- Linux: `$XDG_CONFIG_HOME/VSCodium` or `~/.config/VSCodium`
+Or by creating a custom `product.json` at the following location (replace `CodeEditor` by `CodeEditor - Insiders` if you use the insiders build):
+- Windows: `%APPDATA%\CodeEditor` or `%USERPROFILE%\AppData\Roaming\CodeEditor`
+- macOS: `~/Library/Application Support/CodeEditor`
+- Linux: `$XDG_CONFIG_HOME/CodeEditor` or `~/.config/CodeEditor`
 
 with the content like:
 
@@ -54,13 +54,15 @@ with the content like:
    "extensionsGallery": {
       "serviceUrl": "", // required
       "itemUrl": "", // required
-      "cacheUrl": "",
       "controlUrl": "",
-      "extensionUrlTemplate": "", // required
-      "resourceUrlTemplate": "",
+      "latestUrlTemplate": "",
+      "extensionUrlTemplate": "",
+      "resourceUrlTemplate": ""
    }
 }
 ```
+
+Both the `VSCODE_GALLERY_*` environment variables and the user `product.json` are merged over the built-in gallery configuration at startup (`patches/00-settings-gallery.patch` for the environment variables, `patches/00-settings-user-product.patch` for the file), so changing either does not require rebuilding the application.
 
 ## <a id="howto-selfhost-marketplace"></a>How to self-host your own extension gallery
 
@@ -69,7 +71,7 @@ Individual developers and enterprise companies in regulated or security-consciou
 There are likely other options, but the following were reported to work:
 
 * [Open VSX](https://github.com/eclipse/openvsx) eclipse open-source project
-   While the public instance which is run by the Eclipse Foundation is the pre-set endpoint in VSCodium, you can host your own instance.
+   While the public instance which is run by the Eclipse Foundation is the pre-set endpoint in CodeEditor, you can host your own instance.
 
       > Open VSX is a [vendor-neutral](https://projects.eclipse.org/projects/ecd.openvsx) open-source alternative to the [Visual Studio Marketplace](https://marketplace.visualstudio.com/vscode). It provides a server application that manages [Visual Studio Code extensions](https://code.visualstudio.com/api) in a database, a web application similar to the Visual Studio Marketplace, and a command-line tool for publishing extensions similar to [vsce](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#vsce).
 
@@ -94,7 +96,7 @@ A workaround exists to get debugging working in C# projects, by using Samsung's 
 
 ## <a id="proprietary-extensions"></a>Proprietary Extensions
 
-Like the debuggers mentioned above, some extensions you may find in the marketplace (like the [Remote Development Extensions](https://code.visualstudio.com/docs/remote/remote-overview)) only function with the official Visual Studio Code build. You can work around this by adding the extension's internal ID (found on the extension's page) to the `extensionAllowedProposedApi` property of the product.json in your VSCodium installation. For example:
+Like the debuggers mentioned above, some extensions you may find in the marketplace (like the [Remote Development Extensions](https://code.visualstudio.com/docs/remote/remote-overview)) only function with the official Visual Studio Code build. You can work around this by adding the extension's internal ID (found on the extension's page) to the `extensionAllowedProposedApi` property of the `product.json` in your CodeEditor installation. For example:
 
 ```jsonc
    "extensionAllowedProposedApi": [
@@ -109,7 +111,7 @@ In some cases, the above change won't help because the extension is hard-coded t
 
 ## <a id="vsix-manager"></a>Using the "VSIX Manager" Extension
 
-The [**VSIX Manager**](https://github.com/zokugun/vscode-vsix-manager) extension provides a powerful and user-friendly interface for managing `.vsix` files directly within VSCodium. Its author is the main maintainer of VSCodium ;)
+The [**VSIX Manager**](https://github.com/zokugun/vscode-vsix-manager) extension provides a powerful and user-friendly interface for managing `.vsix` files directly within CodeEditor.
 
 It is particularly beneficial for:
 - **Support for Multiple Marketplaces**: Seamlessly install and manage extensions from several marketplaces at the same time, allowing access to a broader range of extensions.
@@ -132,5 +134,5 @@ The **VSIX Manager** extension supports managing extensions from several marketp
 - **Enterprise Flexibility**: Use private or self-hosted marketplaces alongside public ones to meet security and compliance requirements.
 - **Custom Configurations**: Prioritize specific marketplaces for particular needs while keeping access to others.
 
-## [Extensions compatibility](https://github.com/VSCodium/vscodium/blob/master/docs/extensions-compatibility.md)
+## [Extensions compatibility](./extensions-compatibility.md)
 

@@ -20,12 +20,12 @@ diff --git a/src/vs/workbench/api/common/extHost.api.impl.ts b/src/vs/workbench/
 index 8838f2f..fb120ae 100644
 --- a/src/vs/workbench/api/common/extHost.api.impl.ts
 +++ b/src/vs/workbench/api/common/extHost.api.impl.ts
-@@ -1629,5 +1629,7 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
- 
-+		const version = initData.version.replace(/^([0-9]+\.[0-9]+\.[0-5]).*$/, '$1');
-+
- 		// eslint-disable-next-line local/code-no-dangerous-type-assertions
+@@ -69,2 +69,3 @@ import { ExtHostFileSystemEventService, FileSystemWatcherCreateOptions } from '.
+ import { IExtHostFileSystemInfo } from './extHostFileSystemInfo.js';
++import product from '../../../platform/product/common/product.js';
+ import { IExtHostInitDataService } from './extHostInitDataService.js';
+@@ -1987,3 +1988,3 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
  		return <typeof vscode>{
 -			version: initData.version,
-+			version,
++			version: product.vscodeVersion ?? initData.version,
  			// namespaces

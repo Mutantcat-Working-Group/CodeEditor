@@ -1,5 +1,5 @@
 diff --git a/src/main.ts b/src/main.ts
-index 085290b..932a5ab 100644
+index 085290b..27779d5 100644
 --- a/src/main.ts
 +++ b/src/main.ts
 @@ -127,7 +127,15 @@ let nlsConfigurationPromise: Promise<INLSConfiguration> | undefined = undefined;
@@ -9,21 +9,13 @@ index 085290b..932a5ab 100644
 -const userLocale = getUserDefinedLocale(argvConfig);
 +
 +/**
-+ * CodeEditor starts in Simplified Chinese whenever the operating system speaks
-+ * Chinese. A locale passed on the command line or set in argv.json still wins,
-+ * and the language pack that ships with the application is what turns this into
-+ * a Chinese interface. Every other system language keeps the English default.
++ * CodeEditor ships Simplified Chinese and starts in it on every system. A
++ * locale passed on the command line or set in argv.json still wins, and the
++ * language pack that ships with the application is what turns this into a
++ * Chinese interface.
 + */
-+const DEFAULT_LOCALE = osLocale.startsWith('zh') ? 'zh-cn' : undefined;
++const DEFAULT_LOCALE = 'zh-cn';
 +const userLocale = getUserDefinedLocale(argvConfig) ?? DEFAULT_LOCALE;
  if (userLocale) {
  	nlsConfigurationPromise = resolveNLSConfiguration({
  		userLocale,
-/**
- * CodeEditor ships Simplified Chinese and starts in it on every system. A
- * locale passed on the command line or set in argv.json still wins, and the
- * language pack that ships with the application is what turns this into a
- * Chinese interface.
- */
-const DEFAULT_LOCALE = 'zh-cn';
-const userLocale = getUserDefinedLocale(argvConfig) ?? DEFAULT_LOCALE;

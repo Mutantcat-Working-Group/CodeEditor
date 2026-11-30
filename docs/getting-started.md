@@ -1,8 +1,8 @@
 <!-- order: 5 -->
 
-# Getting Started with VSCodium
+# Getting Started with CodeEditor
 
-This guide will help you get started with VSCodium.
+This guide will help you get started with CodeEditor.
 
 ## Table of Contents
 
@@ -14,11 +14,11 @@ This guide will help you get started with VSCodium.
 
 ## <a id="installation"></a>Installation
 
-VSCodium can be installed on Windows, macOS, and Linux. Visit the [download page](https://vscodium.com/#install) for installation instructions.
+CodeEditor ships for Windows, macOS and Linux. Grab the package for your platform from the [Releases page](https://github.com/Mutantcat-Working-Group/CodeEditor/releases/latest); the [README](../README.md) lists every file name.
 
 ## <a id="first-steps"></a>First Steps
 
-After installing VSCodium, here are some first steps to get started:
+After installing CodeEditor, here are some first steps:
 
 1. **Open a folder**: Use File > Open Folder to open your project
 2. **Install extensions**: Click on the Extensions icon in the sidebar to browse and install extensions
@@ -26,9 +26,10 @@ After installing VSCodium, here are some first steps to get started:
 
 ## <a id="basic-usage"></a>Basic Usage
 
-VSCodium works just like Visual Studio Code, with a few differences:
+CodeEditor works just like Visual Studio Code, with a few differences:
 
 - It uses Open VSX for extensions by default instead of the Visual Studio Marketplace
+- The interface is Simplified Chinese out of the box
 - It doesn't include Microsoft telemetry or branding
 - Some proprietary features may not be available
 
@@ -45,6 +46,6 @@ Here are some essential keyboard shortcuts to get you started:
 
 Once you're comfortable with the basics, you might want to:
 
-- Explore the [documentation](https://github.com/VSCodium/vscodium/blob/master/docs/index.md) for more details
-- Join the [community](https://github.com/VSCodium/vscodium/discussions) to ask questions and share tips
-- Contribute to the [project](https://github.com/VSCodium/vscodium/blob/master/CONTRIBUTING.md) if you're interested
+- Explore the [documentation](./index.md) for more details
+- Open an [issue](https://github.com/Mutantcat-Working-Group/CodeEditor/issues) to ask questions or report problems
+- Read the [README](../README.md) to build the editor yourself

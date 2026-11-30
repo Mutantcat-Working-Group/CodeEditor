@@ -12,13 +12,13 @@ cd cli
 export CARGO_NET_GIT_FETCH_WITH_CLI="true"
 export VSCODE_CLI_APP_NAME="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
 export VSCODE_CLI_BINARY_NAME="$( node -p "require(\"../product.json\").serverApplicationName" )"
-export VSCODE_CLI_UPDATE_ENDPOINT="https://raw.githubusercontent.com/VSCodium/versions/refs/heads/master"
+# The tunnel/CLI looks up releases in the same `versions` feed the editor uses.
+# Inherit it from `prepare_vscode.sh` when available instead of hardcoding another
+# distribution's repository.
+VERSIONS_REPOSITORY="${VERSIONS_REPOSITORY:-Mutantcat-Working-Group/versions}"
+export VSCODE_CLI_UPDATE_ENDPOINT="https://raw.githubusercontent.com/${VERSIONS_REPOSITORY}/refs/heads/master"
 
-if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-  export VSCODE_CLI_DOWNLOAD_ENDPOINT="https://github.com/Mutantcat-Working-Group/CodeEditor-insiders/releases"
-else
-  export VSCODE_CLI_DOWNLOAD_ENDPOINT="https://github.com/Mutantcat-Working-Group/CodeEditor/releases"
-fi
+export VSCODE_CLI_DOWNLOAD_ENDPOINT="https://github.com/${ASSETS_REPOSITORY:-Mutantcat-Working-Group/CodeEditor}/releases"
 
 TUNNEL_APPLICATION_NAME="$( node -p "require(\"../product.json\").tunnelApplicationName" )"
 NAME_SHORT="$( node -p "require(\"../product.json\").nameShort" )"

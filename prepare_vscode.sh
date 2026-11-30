@@ -54,13 +54,15 @@ setpath "product" "tipsAndTricksUrl" "https://go.microsoft.com/fwlink/?linkid=85
 setpath "product" "twitterUrl" "https://go.microsoft.com/fwlink/?LinkID=533687"
 
 if [[ "${DISABLE_UPDATE}" != "yes" ]]; then
-  setpath "product" "updateUrl" "https://raw.githubusercontent.com/VSCodium/versions/refs/heads/master"
+  # The update feed is a `versions` repository that `update_version.sh` fills in.
+  # It must never point at another distribution: the app would offer that
+  # distribution's installers as our updates.
+  VERSIONS_REPOSITORY="${VERSIONS_REPOSITORY:-Mutantcat-Working-Group/versions}"
+  setpath "product" "updateUrl" "https://raw.githubusercontent.com/${VERSIONS_REPOSITORY}/refs/heads/master"
 
-  if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-    setpath "product" "downloadUrl" "https://github.com/Mutantcat-Working-Group/CodeEditor-insiders/releases"
-  else
-    setpath "product" "downloadUrl" "https://github.com/Mutantcat-Working-Group/CodeEditor/releases"
-  fi
+  # `ASSETS_REPOSITORY` already points at the insiders repository for insider
+  # builds, so the same expression covers both qualities.
+  setpath "product" "downloadUrl" "https://github.com/${ASSETS_REPOSITORY:-Mutantcat-Working-Group/CodeEditor}/releases"
 
   # if [[ "${OS_NAME}" == "windows" ]]; then
   #   setpath_json "product" "win32VersionedUpdate" "true"
@@ -128,6 +130,24 @@ setpath_json "product" "tunnelApplicationConfig" '{}'
 
 jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.json )
 echo "${jsonTmp}" > product.json && unset jsonTmp
+
+# Record the upstream VS Code version next to our own release version.
+# `product.version` is our release version (`1.0.YYYYMMDD`) and extension
+# `engines.vscode` values can never be satisfied by it, so the extension
+# compatibility checks compare against this instead
+# (see patches/00-extension-fix-engine-version.patch and
+# patches/10-version-add-release.patch).
+if [[ -z "${MS_TAG}" && -f "../upstream/${VSCODE_QUALITY}.json" ]]; then
+  MS_TAG=$( jq -r '.tag // empty' "../upstream/${VSCODE_QUALITY}.json" )
+fi
+
+if [[ -z "${MS_TAG}" ]]; then
+  echo "MS_TAG is not set; cannot stamp product.json#vscodeVersion" >&2
+  exit 1
+fi
+
+# `MS_TAG` is `1.135.0-insider` for insider builds; keep a plain semver
+setpath "product" "vscodeVersion" "${MS_TAG/-insider/}"
 
 cat product.json
 # }}}

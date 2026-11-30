@@ -2,19 +2,19 @@
 
 # Getting all telemetry out
 
-This page explains how VSCodium handles telemetry and how it enhances your privacy.
+This page explains how CodeEditor handles telemetry and how it enhances your privacy.
 
 ## Table of contents
 
-- [Telemetry in VSCodium](#telemetry)
+- [Telemetry in CodeEditor](#telemetry)
 - [Replacements to Microsoft Online Services](#replacements)
 - [Checking for telemetry](#checking)
-- [VSCodium announcements](#announcements)
+- [CodeEditor announcements](#announcements)
 - [Malicious & deprecated extensions](#malicious-extensions)
 
-## <a id="telemetry"></a>Telemetry in VSCodium
+## <a id="telemetry"></a>Telemetry in CodeEditor
 
-Even though we do not pass the telemetry build flags and go out of our way to cripple the baked-in telemetry, Microsoft still can track usage by default depending on your settings.
+CodeEditor is built without the telemetry build flags and with the built-in telemetry crippled, but some of it is still driven by settings, so review the list below.
 
 We disable all the following telemetry-related settings by default to enhance your privacy:
 
@@ -58,9 +58,9 @@ By default, we keep the preference `telemetry.feedback.enabled` enabled. It's us
 
 ## <a id="replacements"></a>Replacements to Microsoft Online Services
 
-When searching the `@tag:usesOnlineServices` filter, note that while the "Update: Mode" setting description still says "The updates are fetched from a Microsoft online service", VSCodium's build script [sets the `updateUrl` field](https://github.com/VSCodium/vscodium/blob/8cc366bb76d6c0ddb64374f9530b42094646a660/prepare_vscode.sh#L132-L133) in `product.json` directly to the GitHub page, so enabling that setting won't actually result in any calls to the Microsoft online service.
+When searching the `@tag:usesOnlineServices` filter, note that while the "Update: Mode" setting description still says "The updates are fetched from a Microsoft online service", [`prepare_vscode.sh`](../prepare_vscode.sh) sets the `updateUrl` field in `product.json` to our own `versions` repository on GitHub, so enabling that setting won't result in any calls to the Microsoft online service. Release builds from Tag push set `DISABLE_UPDATE=yes`, which drops the update feed entirely.
 
-Likewise, while the descriptions for "Extensions: Auto Check Updates" and "Extensions: Auto Update" include the same phrase, VSCodium [replaces](https://github.com/VSCodium/vscodium/blob/8cc366bb76d6c0ddb64374f9530b42094646a660/prepare_vscode.sh#L119) the Visual Studio Marketplace with Open VSX, so these settings won't call Microsoft either.
+Likewise, while the descriptions for "Extensions: Auto Check Updates" and "Extensions: Auto Update" include the same phrase, [`prepare_vscode.sh`](../prepare_vscode.sh) points the extension gallery at Open VSX instead of the Visual Studio Marketplace, so these settings won't call Microsoft either.
 
 ## <a id="checking"></a>Checking for telemetry
 
@@ -72,11 +72,9 @@ If you want to verify that no telemetry is being sent, you can use network monit
 
 Look for connections to Microsoft domains and telemetry endpoints.
 
-## <a id="announcements"></a>VSCodium announcements
+## <a id="announcements"></a>CodeEditor announcements
 
-The welcome page in VSCodium displays announcements that are fetched via the internet from the project's GitHub repository.
-
-If you prefer to disable this feature, you can disable the preference `workbench.welcomePage.extraAnnouncements`.
+The welcome page shows announcements that are baked into the build (`announcements-builtin.json`). On top of those, the preference `workbench.welcomePage.extraAnnouncements` (on by default) fetches [`announcements-extra.json`](../announcements-extra.json) from this repository on GitHub. Turning that preference off removes the request.
 
 ## <a id="malicious-extensions"></a>Malicious & deprecated extensions
 

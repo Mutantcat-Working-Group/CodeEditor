@@ -3,7 +3,7 @@ export VSCODE_CLI_APP_NAME="codeeditor"
 export VSCODE_CLI_BINARY_NAME="codeeditor-server-insiders"
 export VSCODE_CLI_DOWNLOAD_URL="https://github.com/Mutantcat-Working-Group/CodeEditor-insiders/releases"
 export VSCODE_CLI_QUALITY="insider"
-export VSCODE_CLI_UPDATE_URL="https://raw.githubusercontent.com/VSCodium/versions/refs/heads/master"
+export VSCODE_CLI_UPDATE_URL="https://raw.githubusercontent.com/Mutantcat-Working-Group/versions/refs/heads/master"
 
 cargo build --release --target aarch64-apple-darwin --bin=code
 

@@ -1,6 +1,6 @@
 <!-- order: 35 -->
 
-# How to build VSCodium
+# How to build CodeEditor
 
 ## Table of Contents
 
@@ -144,27 +144,38 @@ The script `dev/build.sh` provides several flags:
 
 ## <a id="build-ci"></a>Build for CI/Downstream
 
-Here is the base script to build VSCodium:
+Here is the base script to build CodeEditor:
 
 ```bash
-# Export necessary environment variables
+# Export necessary environment variables; build.sh skips everything unless
+# SHOULD_BUILD is "yes"
+export APP_NAME="CodeEditor"
+export ASSETS_REPOSITORY="Mutantcat-Working-Group/CodeEditor"
+export BINARY_NAME="codeeditor"
+export ORG_NAME="Mutantcat-Working-Group"
+export GH_REPO_PATH="Mutantcat-Working-Group/CodeEditor"
 export SHOULD_BUILD="yes"
 export SHOULD_BUILD_REH="no"
+export SHOULD_BUILD_REH_WEB="no"
 export CI_BUILD="no"
-export OS_NAME="linux"
+export OS_NAME="linux"          # osx / windows / linux
 export VSCODE_ARCH="${vscode_arch}"
-export VSCODE_QUALITY="stable"
-export RELEASE_VERSION="${version}"
+export VSCODE_QUALITY="stable"  # insider for the insiders build
+# RELEASE_VERSION is read from version.json by get_repo.sh; set it explicitly
+# only to build a version other than the one that file names
 
 . get_repo.sh
+. version.sh
 . build.sh
+. prepare_assets.sh
 ```
 
 To go further, you should look at how we build it:
 
-- Linux: https://github.com/VSCodium/vscodium/blob/master/.github/workflows/stable-linux.yml
-- macOS: https://github.com/VSCodium/vscodium/blob/master/.github/workflows/stable-macos.yml
-- Windows: https://github.com/VSCodium/vscodium/blob/master/.github/workflows/stable-windows.yml
+- Release (all three platforms): [`.github/workflows/release-packages.yml`](../.github/workflows/release-packages.yml)
+- Linux: [`.github/workflows/publish-stable-linux.yml`](../.github/workflows/publish-stable-linux.yml)
+- macOS: [`.github/workflows/publish-stable-macos.yml`](../.github/workflows/publish-stable-macos.yml)
+- Windows: [`.github/workflows/publish-stable-windows.yml`](../.github/workflows/publish-stable-windows.yml)
 
 The `./dev/build.sh` script is for development purpose and must be avoided for a packaging purpose.
 
@@ -181,7 +192,7 @@ cd ./stores/snapcraft/insider
 snapcraft --use-lxd
 
 # verify the snap
-review-tools.snap-review --allow-classic codium*.snap
+review-tools.snap-review --allow-classic codeeditor*.snap
 ```
 
 ## <a id="patch-update-process"></a>Patch Update Process
@@ -190,7 +201,7 @@ review-tools.snap-review --allow-classic codium*.snap
 
 - run `./dev/build.sh`, if a patch is failing then,
 - run `./dev/update_patches.sh`
-- when the script pauses at `Press any key when the conflict have been resolved...`, open `vscode` directory in **VSCodium**
+- when the script pauses at `Press any key when the conflict have been resolved...`, open `vscode` directory in **CodeEditor**
 - fix all the `*.rej` files
 - run `npm run watch`
 - run `./script/code.sh` until everything is ok
@@ -200,7 +211,7 @@ review-tools.snap-review --allow-classic codium*.snap
 
 - run `./dev/build.sh`, if a patch is failing then,
 - run `./dev/patch.sh <name>.patch` where `<name>.patch` is the failed patch
-- open `vscode` directory in a new **VSCodium**'s window
+- open `vscode` directory in a new **CodeEditor** window
 - fix all the `*.rej` files
 - run `npm run watch`
 - run `./script/code.sh` until everything is ok

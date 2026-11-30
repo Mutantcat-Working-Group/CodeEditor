@@ -11,8 +11,8 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
 | x64 | [@@APP_NAME@@Setup-x64-@@VERSION@@.exe](https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@RELEASE_TAG@@/@@APP_NAME@@Setup-x64-@@VERSION@@.exe) |
 | arm64 | [@@APP_NAME@@Setup-arm64-@@VERSION@@.exe](https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@RELEASE_TAG@@/@@APP_NAME@@Setup-arm64-@@VERSION@@.exe) |
 
-安装包按当前用户安装到 `%LOCALAPPDATA%\Programs\@@APP_NAME@@`，无需管理员权限。
-The installer is per-user and does not require administrator rights.
+安装包会安装到 `C:\Program Files\@@APP_NAME@@`，面向本机所有用户，安装过程需要管理员权限。
+The installer places the application in `C:\Program Files\@@APP_NAME@@` for all users and requires administrator rights.
 
 ### macOS
 

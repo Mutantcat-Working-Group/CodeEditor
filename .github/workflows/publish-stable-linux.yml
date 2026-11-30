@@ -582,20 +582,6 @@ jobs:
           release: ${{ vars.SNAP_STORE_CHANNEL }}
         if: env.SHOULD_DEPLOY_TO_STORE == 'yes'
 
-  deploy-repo-rudy:
-    needs:
-      - check
-      - build
-    runs-on: ubuntu-latest
-    environment: publish-linux-rudy
-    permissions: {}
-
-    steps:
-      - name: Trigger repository rebuild
-        env:
-          GL_PAGES_TOKEN: ${{ secrets.GL_PAGES_TOKEN }}
-        run: curl -X POST --fail -F token="${GL_PAGES_TOKEN}" -F ref=master https://gitlab.com/api/v4/projects/8762263/trigger/pipeline
-
   deploy-repo-dev:
     needs:
       - check
@@ -609,5 +595,5 @@ jobs:
         uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
         with:
           token: ${{ secrets.STRONGER_GITHUB_TOKEN }}
-          repository: VSCodium/repositories-linux
+          repository: Mutantcat-Working-Group/repositories-linux
           event-type: deploy
